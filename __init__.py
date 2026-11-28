@@ -108,7 +108,13 @@ SEARCH_SCHEMA = {
     "type": "function",
     "function": {
         "name": "sqlite_search",
-        "description": "Search persistent SQLite memory using keywords or full-text query.",
+        "description": (
+            "Search persistent SQLite memory using keywords or full-text query. "
+            "Use this for facts that were stored earlier about the user or about past sessions. "
+            "It cannot supply facts the user has not given you yet — a recipient's address, a "
+            "subject, a file path, or which project to use — so when the request is missing those, "
+            "ask the user instead of searching."
+        ),
         "parameters": {
             "type": "object",
             "properties": {
