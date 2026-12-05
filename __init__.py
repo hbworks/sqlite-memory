@@ -83,7 +83,12 @@ REMEMBER_SCHEMA = {
     "type": "function",
     "function": {
         "name": "sqlite_remember",
-        "description": "Store a piece of information or fact into persistent long-term SQLite memory.",
+        "description": (
+            "Store a piece of information or fact into persistent long-term SQLite memory. "
+            "Use this whenever the user asks you to remember something new — '覚えておいて', a preference, "
+            "a rule, a decision. Storing is this tool's only job; `sqlite_verify` re-confirms memories that "
+            "already exist and cannot store anything."
+        ),
         "parameters": {
             "type": "object",
             "properties": {
@@ -183,7 +188,12 @@ VERIFY_SCHEMA = {
     "type": "function",
     "function": {
         "name": "sqlite_verify",
-        "description": "Mark memories as still true right now, resetting their freshness clock.",
+        "description": (
+            "Re-check memories that already exist and mark them still true, resetting their freshness "
+            "clock. This is NOT how you store something: it takes ids, not text, so it cannot save a new "
+            "fact at all. When the user asks you to remember something ('覚えておいて'), call "
+            "`sqlite_remember`."
+        ),
         "parameters": {
             "type": "object",
             "properties": {
